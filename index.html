@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>私密咨询服务</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+    background: radial-gradient(circle at top, #07070c, #000000 70%);
+    color:#e5e5e5;
+}
+
+/* ================= 背景柔光层 ================= */
+.glow{
+    position:absolute;
+    width:800px;
+    height:800px;
+    background: radial-gradient(circle, rgba(140,80,255,0.12), transparent 60%);
+    top:-250px;
+    left:-250px;
+    filter: blur(80px);
+    animation: breathe 10s ease-in-out infinite;
+}
+
+.glow2{
+    position:absolute;
+    width:700px;
+    height:700px;
+    background: radial-gradient(circle, rgba(0,180,255,0.08), transparent 60%);
+    bottom:-250px;
+    right:-250px;
+    filter: blur(90px);
+    animation: breathe2 14s ease-in-out infinite;
+}
+
+@keyframes breathe{
+    0%,100%{ transform: scale(1) translateY(0); opacity:0.6; }
+    50%{ transform: scale(1.15) translateY(20px); opacity:0.9; }
+}
+
+@keyframes breathe2{
+    0%,100%{ transform: scale(1) translateY(0); opacity:0.4; }
+    50%{ transform: scale(1.2) translateY(-20px); opacity:0.8; }
+}
+
+/* ================= 轻微粒子 ================= */
+canvas{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    opacity:0.5;
+}
+
+/* ================= 卡片 ================= */
+.card{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:360px;
+    padding:26px;
+    border-radius:16px;
+
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(28px);
+
+    border:1px solid rgba(255,255,255,0.08);
+    box-shadow:
+        0 0 30px rgba(120,0,255,0.08),
+        inset 0 0 20px rgba(255,255,255,0.02);
+
+    text-align:center;
+    overflow:hidden;
+}
+
+/* ================= 光带扫描效果 ================= */
+.card::before{
+    content:"";
+    position:absolute;
+    top:-100%;
+    left:-50%;
+    width:200%;
+    height:200%;
+
+    background: linear-gradient(
+        120deg,
+        transparent 40%,
+        rgba(255,255,255,0.06),
+        transparent 60%
+    );
+
+    transform: rotate(25deg);
+    animation: scan 6s linear infinite;
+}
+
+@keyframes scan{
+    0%{ transform: translateY(-100%) rotate(25deg); }
+    100%{ transform: translateY(100%) rotate(25deg); }
+}
+
+/* ================= 文本 ================= */
+.title{
+    font-size:15px;
+    letter-spacing:2px;
+    opacity:0.75;
+}
+
+.sub{
+    font-size:12px;
+    opacity:0.45;
+    margin-top:6px;
+}
+
+.qq{
+    font-size:30px;
+    font-weight:bold;
+    color:#c084fc;
+    margin:18px 0;
+    text-shadow:0 0 12px rgba(192,132,252,0.35);
+}
+
+/* ================= 按钮 ================= */
+.btn{
+    width:100%;
+    padding:12px;
+    margin-top:14px;
+    border:none;
+    border-radius:12px;
+
+    background: linear-gradient(135deg,#6d28d9,#2563eb);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+
+    transition:0.2s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 0 18px rgba(124,58,237,0.35);
+}
+
+/* ================= 收款码 ================= */
+.qr{
+    width:220px;
+    height:220px;
+    margin:15px auto;
+    border-radius:12px;
+    overflow:hidden;
+
+    border:1px solid rgba(255,255,255,0.08);
+    box-shadow:0 0 25px rgba(0,180,255,0.08);
+}
+
+.qr img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.tip{
+    font-size:11px;
+    opacity:0.35;
+    margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+<div class="glow2"></div>
+
+<canvas id="particles"></canvas>
+
+<div class="card">
+
+    <div class="title">洗脑调教</div>
+    <div class="sub">满足你的变态需求 · 一对一调价 · 人调成贡狗</div>
+
+    <div class="qq" id="qq">3587929219</div>
+
+    <button class="btn" onclick="copyQQ()">复制QQ号</button>
+
+    <div class="qr">
+        <img src="fukuanma.png">
+    </div>
+
+    <div class="tip">扫码完成私密门槛支付 / 门槛十元</div>
+</div>
+
+<script>
+function copyQQ(){
+    const qq=document.getElementById("qq").innerText;
+    navigator.clipboard.writeText(qq);
+    alert("已复制QQ号：" + qq);
+}
+
+/* ================= 极轻粒子（高级版关键） ================= */
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+
+for(let i=0;i<35;i++){
+    particles.push({
+        x:Math.random()*canvas.width,
+        y:Math.random()*canvas.height,
+        r:Math.random()*1.2,
+        dx:(Math.random()-0.5)*0.25,
+        dy:(Math.random()-0.5)*0.25
+    });
+}
+
+function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle="rgba(160,120,255,0.25)";
+
+    particles.forEach(p=>{
+        p.x+=p.dx;
+        p.y+=p.dy;
+
+        if(p.x<0||p.x>canvas.width) p.dx*=-1;
+        if(p.y<0||p.y>canvas.height) p.dy*=-1;
+
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fill();
+    });
+
+    requestAnimationFrame(draw);
+}
+
+draw();
+</script>
+
+</body>
+</html>
